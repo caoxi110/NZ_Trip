@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>新西兰南岛行程 · 网页版</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070A13;
+      --card:rgba(15,23,42,.78);
+      --card2:rgba(2,6,23,.72);
+      --text:#F8FAFC;
+      --sub:#A1A1AA;
+      --line:rgba(148,163,184,.35);
+      --accent:#38BDF8;
+      --accent2:#F59E0B;
+      --shadow:0 26px 70px rgba(0,0,0,.55);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Montserrat,system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(56,189,248,.14), transparent 40%),
+                  radial-gradient(circle at 80% 10%, rgba(245,158,11,.10), transparent 45%),
+                  radial-gradient(circle at 50% 100%, rgba(2,6,23,1), rgba(0,0,0,1));
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1120px;margin:0 auto;padding:22px clamp(14px,3vw,28px) 44px;}
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:14px;
+      padding:12px 16px;border-radius:999px;
+      background:linear-gradient(120deg, rgba(15,23,42,.92), rgba(2,6,23,.62));
+      border:1px solid var(--line);
+      box-shadow:0 20px 45px rgba(0,0,0,.45);
+      backdrop-filter: blur(18px);
+      position:sticky;top:10px;z-index:10;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .dot{
+      width:30px;height:30px;border-radius:999px;
+      background:conic-gradient(from 210deg, #38BDF8, #A78BFA, #F59E0B, #38BDF8);
+      box-shadow:0 0 18px rgba(56,189,248,.6);
+      position:relative;
+    }
+    .dot:after{content:"";position:absolute;inset:4px;border-radius:inherit;
+      background:radial-gradient(circle at 30% 20%, rgba(248,250,252,.85), rgba(2,6,23,1));
+    }
+    .brand h1{font-size:.95rem;letter-spacing:.20em;text-transform:uppercase;color:var(--sub)}
+    .brand h1 b{color:var(--accent)}
+    .right small{color:var(--sub);display:block;line-height:1.35;text-align:right}
+    .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;margin-top:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border-radius:var(--radius);
+      background:radial-gradient(circle at 10% 0%, rgba(56,189,248,.18), transparent 40%),
+                 radial-gradient(circle at 90% 0%, rgba(245,158,11,.10), transparent 42%),
+                 rgba(2,6,23,.72);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow:hidden;
+    }
+    .card .pad{padding:18px 18px 16px}
+    .title{
+      font-size:clamp(1.55rem,3.2vw,2.1rem);
+      line-height:1.2;letter-spacing:.02em;margin-bottom:10px;
+    }
+    .title span{
+      background:linear-gradient(120deg,#7DD3FC,#38BDF8,#F59E0B);
+      -webkit-background-clip:text;color:transparent;
+    }
+    .muted{color:var(--sub);font-size:.92rem;line-height:1.55}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(15,23,42,.65);
+      color:var(--sub);
+      padding:6px 12px;border-radius:999px;font-size:.76rem;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .pill i{display:inline-block;width:7px;height:7px;border-radius:999px;background:var(--accent);box-shadow:0 0 12px rgba(56,189,248,.7)}
+    .todayBox{
+      border-top:1px solid rgba(148,163,184,.22);
+      margin-top:14px;padding-top:14px;
+      display:grid;gap:10px;
+    }
+    .todayHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .todayHead .k{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(56,189,248,.55)}
+    .todayHead .d{color:var(--sub);font-size:.82rem}
+    .todayMain{font-size:1.05rem;font-weight:600}
+    .todaySub{color:var(--sub);font-size:.84rem}
+    .todayList{display:grid;gap:8px;margin-top:6px}
+    .item{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:10px 12px;border-radius:16px;
+      background:rgba(15,23,42,.55);
+      border:1px solid rgba(148,163,184,.22);
+    }
+    .t{min-width:54px;color:rgba(248,250,252,.85);font-weight:600;font-size:.85rem}
+    .c{color:var(--sub);font-size:.85rem;line-height:1.35}
+    .btnRow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      border:1px solid rgba(148,163,184,.35);
+      background:rgba(15,23,42,.7);
+      color:var(--text);
+      padding:9px 12px;border-radius:14px;
+      font-size:.82rem;cursor:pointer;
+      transition:transform .15s ease, opacity .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px);opacity:.95}
+    .btn.primary{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.12) inset}
+    .btn.warn{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.10) inset}
+    .search{
+      width:100%;padding:10px 12px;border-radius:14px;
+      background:rgba(2,6,23,.55);
+      border:1px solid rgba(148,163,184,.25);
+      color:var(--text);outline:none;
+      margin-top:12px;
+    }
+
+    /* Timeline */
+    .sectionTitle{
+      margin:18px 0 10px;
+      font-size:.85rem;letter-spacing:.20em;text-transform:uppercase;color:var(--sub);
+    }
+    .timeline{
+      padding:16px 16px 18px;
+      position:relative;
+    }
+    .timeline:before{
+      content:"";position:absolute;left:22px;top:18px;bottom:18px;width:2px;
+      background:linear-gradient(to bottom, rgba(56,189,248,.45), rgba(245,158,11,.25));
+      opacity:.85;
+    }
+    .day{
+      position:relative;padding-left:34px;margin-bottom:10px;border-radius:18px;
+      transition:background .2s ease, transform .18s ease;
+    }
+    .day:hover{background:rgba(15,23,42,.25);transform:translateY(-1px)}
+    .node{
+      position:absolute;left:16px;top:16px;width:10px;height:10px;border-radius:999px;
+      background:var(--accent);box-shadow:0 0 0 4px rgba(56,189,248,.16);
+    }
+    .dayHead{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+      padding:10px 12px;cursor:pointer;
+    }
+    .date{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(56,189,248,.55)}
+    .route{font-size:.95rem;font-weight:600;margin-top:2px}
+    .meta{color:var(--sub);font-size:.8rem;margin-top:2px}
+    .summary{color:var(--sub);font-size:.82rem;margin-top:6px;line-height:1.45}
+    .miniHighlights{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .chip{
+      border:1px solid rgba(148,163,184,.22);
+      background:rgba(2,6,23,.35);
+      color:rgba(248,250,252,.82);
+      padding:5px 10px;border-radius:999px;font-size:.72rem;
+    }
+    .openBtn{white-space:nowrap}
+    .dayBody{max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease, opacity .25s ease;padding:0 12px}
+    .day.open .dayBody{max-height:240px;opacity:1;padding-bottom:10px}
+    .dayBody .line{height:1px;background:rgba(148,163,184,.18);margin:10px 0}
+    .quickRow{display:flex;gap:10px;flex-wrap:wrap}
+    .small{color:var(--sub);font-size:.78rem;line-height:1.5}
+
+    /* Notes */
+    .notesPad{padding:16px 16px 18px}
+    .acc{border:1px solid rgba(148,163,184,.22);background:rgba(2,6,23,.35);border-radius:18px;overflow:hidden;margin-top:10px}
+    .accHead{padding:12px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .accHead b{font-size:.9rem}
+    .chev{width:9px;height:9px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg);transition:transform .2s ease}
+    .acc.open .chev{transform:rotate(-135deg)}
+    .accBody{max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease, opacity .25s ease}
+    .acc.open .accBody{max-height:520px;opacity:1}
+    .ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid rgba(148,163,184,.12)}
+    .ck input{margin-top:3px}
+    .ck span{color:var(--sub);font-size:.85rem;line-height:1.35}
+
+    /* Modal */
+    .modalBack{
+      position:fixed;inset:0;background:rgba(0,0,0,.62);
+      display:none;align-items:flex-end;justify-content:center;z-index:999;
+      padding:18px;
+    }
+    .modalBack.show{display:flex}
+    .modal{
+      width:min(980px,100%);
+      border-radius:26px;
+      background:radial-gradient(circle at 10% 0%, rgba(56,189,248,.18), transparent 35%),
+                 radial-gradient(circle at 90% 0%, rgba(245,158,11,.10), transparent 38%),
+                 rgba(2,6,23,.92);
+      border:1px solid rgba(148,163,184,.30);
+      box-shadow:0 38px 120px rgba(0,0,0,.72);
+      backdrop-filter: blur(18px);
+      overflow:hidden;
+      transform:translateY(12px);
+      animation:pop .16s ease-out forwards;
+    }
+    @keyframes pop{to{transform:translateY(0)}}
+    .modalTop{
+      padding:14px 16px;border-bottom:1px solid rgba(148,163,184,.18);
+      display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+    }
+    .modalTop .h{display:grid;gap:2px}
+    .modalTop .h .a{color:rgba(56,189,248,.60);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+    .modalTop .h .b{font-size:1.02rem;font-weight:700}
+    .x{
+      width:38px;height:38px;border-radius:14px;
+      border:1px solid rgba(148,163,184,.25);
+      background:rgba(15,23,42,.65);color:var(--text);
+      cursor:pointer;
+    }
+    .tabs{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(148,163,184,.14);flex-wrap:wrap}
+    .tab{
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(148,163,184,.22);
+      background:rgba(15,23,42,.55);
+      color:var(--sub);cursor:pointer;font-size:.78rem;
+    }
+    .tab.active{color:var(--text);border-color:rgba(56,189,248,.45);box-shadow:0 0 0 3px rgba(56,189,248,.10) inset}
+    .modalBody{padding:14px 16px 16px;max-height:min(70vh,640px);overflow:auto}
+    .block{border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.35);border-radius:18px;padding:12px 12px;margin-bottom:10px}
+    .block h3{font-size:.86rem;margin-bottom:6px}
+    .pre{white-space:pre-wrap;color:var(--sub);font-size:.86rem;line-height:1.55}
+    .modalBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    a.linkBtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <h1><b>NZ</b> SOUTH ISLAND · TRIP PLAN</h1>
+          <small style="color:var(--sub);letter-spacing:.06em">Sheet1 行程｜Sheet2 注意事项</small>
+        </div>
+      </div>
+      <div class="right">
+        <small id="rangeText">2026.02.15 → 2026.02.23</small>
+        <small id="countText">距离出发：计算中…</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="pad">
+          <div class="title">新西兰南岛 · <span>随时可查的行程网页</span></div>
+          <div class="muted">
+            设计原则：打开就能看重点；细节用弹窗展开；路线支持一键打开 Google Maps。
+          </div>
+          <div class="pillrow">
+            <div class="pill"><i></i> Today Card</div>
+            <div class="pill">Timeline + Modal</div>
+            <div class="pill">Checklist with Memory</div>
+          </div>
+
+          <input class="search" id="search" placeholder="搜索（城市/酒店/关键词）：例如 Tekapo / 罗伊峰 / Skyline" />
+
+          <div class="todayBox" id="todayBox">
+            <div class="todayHead">
+              <div>
+                <div class="k">Today</div>
+                <div class="todayMain" id="todayTitle">加载中…</div>
+                <div class="todaySub" id="todaySub">—</div>
+              </div>
+              <div class="d" id="todayDate">—</div>
+            </div>
+
+            <div class="todayList" id="todayList"></div>
+
+            <div class="btnRow">
+              <div class="btn primary" id="jumpToday">跳到今天</div>
+              <div class="btn warn" id="openTodayModal">查看详细路线</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="notesPad">
+          <div class="sectionTitle">Notes · 注意事项</div>
+          <div class="muted">清单支持勾选并记忆（下次打开仍保留）。</div>
+          <div id="notes"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="sectionTitle">Journey · 全程时间轴（点卡片展开 / 点按钮弹窗看详细路线）</div>
+    <section class="card">
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div style="margin-top:14px;color:rgba(161,161,170,.8);font-size:.75rem;line-height:1.45">
+      Tip：要外网分享给别人看 → 上传到 GitHub Pages / Netlify 即可（静态网页）。
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalBack" id="modalBack" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="h">
+          <div class="a" id="mDate">—</div>
+          <div class="b" id="mTitle">—</div>
+          <div style="color:var(--sub);font-size:.82rem" id="mMeta">—</div>
+        </div>
+        <button class="x" id="closeModal">✕</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="overview">路线概览</div>
+        <div class="tab" data-tab="timetable">详细时间表</div>
+        <div class="tab" data-tab="ticket">航班 / 酒店</div>
+      </div>
+
+      <div class="modalBody">
+        <div class="block" id="tab_overview">
+          <h3>路线概览（来自 Excel「游玩概括」）</h3>
+          <div class="pre" id="mOverview">—</div>
+
+          <div class="modalBtns" id="mapBtns"></div>
+        </div>
+
+        <div class="block" id="tab_timetable" style="display:none">
+          <h3>详细时间表（来自 Excel「详细路线」）</h3>
+          <div class="pre" id="mDetail">—</div>
+        </div>
+
+        <div class="block" id="tab_ticket" style="display:none">
+          <h3>航班 / 酒店（来自 Excel「机酒」）</h3>
+          <div class="pre" id="mTicket">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 你的 Excel「行程」Sheet（已从行程1.xlsx嵌入）=====
+    const DAYS = [{"date":"2026.02.15","route":"沈阳-基督城","flightHotel":"SHE 10:55-SIN 18:15 (T1)(SQ 8357\\TR157)\n(T3) SIN 19:50-CHC 10:40(SQ 297) ","overview":"","detailLines":[],"highlights":[]},{"date":"2026.02.16","route":"基督城","flightHotel":"Fino Hotel & Suites","overview":"12点租车→Smokey T's餐厅/Benson Chinese中餐-酒店→艺术中心→追忆桥→河岸市集→纸板教堂→新摄政街→Sumner→Bessie餐厅→酒店（无早餐）","detailLines":["10:50-13:00：出境、电话卡、租车","13:00-13:30：机场→Smokey T's","13:30-14:40：餐厅吃午餐","14:40-15:00：餐厅→酒店","15:00-15:30：办理入住+整顿","15:30-17:30：市区景点","17:30-18:15：市区→Sumner","18:15-19:30：自由活动","19:30-20:00：Sumner→Bessie餐厅 6–9:30PM","20:00之后  ：吃完饭+回酒店"],"highlights":["10:50-13:00：出境、电话卡、租车","13:00-13:30：机场→Smokey T's","13:30-14:40：餐厅吃午餐","14:40-15:00：餐厅→酒店","15:00-15:30：办理入住+整顿"]},{"date":"2026.02.17","route":"基督城-特卡波湖","flightHotel":"提卡波湖蓝水珮璞度假酒店","overview":"7点出发→途径Fairlie（3.5h 215km）→Tekapo（1h 50km）→约翰山Astro Café 14:30点前到→牧羊人教堂→酒店→炸鱼薯条→观星→酒店（买了早餐）","detailLines":["07:00-07:30：打包早餐+退房+加油","07:30-11:00：基督城→费尔利小镇","11:00-12:00：费尔利自由活动1H（Fairlie Bakehouse、Four Squara超市）","12:00-13:00：费尔利→Tekapo","13:00-14:30：约翰山天文台+Astro Café（14:30前必须到）","14:30-15:30：下山+好牧羊人教堂","15:30-16:00：好牧羊人教堂→酒店","16:00-17:00：办理入住+整顿","17:00-17:30：酒店→炸鱼薯条 （5–9PM）","17:30后    ：活动（户外温泉）+TLV Restaurant & Bar12-9PM"],"highlights":["07:00-07:30：打包早餐+退房+加油","07:30-11:00：基督城→费尔利小镇","11:00-12:00：费尔利自由活动1H（Fairlie Bakehouse、Four Squara超市）","12:00-13:00：费尔利→Tekapo","13:00-14:30：约翰山天文台+Astro Café（14:30前必须到）"]},{"date":"2026.02.18","route":"特卡波湖-库克山-瓦纳卡","flightHotel":"Hawea Hotel","overview":"8点出发→普卡基湖→三文鱼→玻璃房→库克山(1.5h 109km）→特威泽尔（1h 72km）→瓦纳卡哈威亚湖住宿（2h 147km）→小镇漫步Wedding Tree/The Neck往返→酒店（无早餐）","detailLines":["07:30到达  ：The Greedy Cow Café打包吃食/酒店早餐","08:00-09:30：酒店→高地三文鱼","09:30-10:30：高地三文鱼→库克山停车场","10:30-12:30：往返徒步","12:30-13:30：库克山→twizel","13:30-14:10：twizel（Four Squara超市、打包吃食、加油","14:10-16:10：twizel→哈威亚酒店（5点前到达）","16:10-17:30：入住+整顿","17:30-18:30：哈威亚酒店晚餐","18:30-20:00：往返Neck、Isthmus Peak、Breast Hill、Corner Peak"],"highlights":["07:30到达 ：The Greedy Cow Café打包吃食/酒店早餐","08:00-09:30：酒店→高地三文鱼","09:30-10:30：高地三文鱼→库克山停车场","10:30-12:30：往返徒步","12:30-13:30：库克山→twizel"]},{"date":"2026.02.19","route":"瓦纳卡","flightHotel":"Edgewater Hotel","overview":"3点出发→罗伊峰→划船→E-bike骑行→自由活动→酒店（有早餐）07:00早餐现买","detailLines":["02:20-03:00：起床收拾","03:00-03:30：哈威亚酒店→罗伊峰","03:00-08:30：罗伊峰上下山","08:30-09:00：罗伊峰→哈威亚酒店接人出发","09:00-10:00：吃早午饭 孤独的树、Wanaka station park","10:00-10:30：哈威亚酒店→划船地点（Double Kayak Hire）","10:30-12:30：双人皮划艇2H+Rippon酒庄","12:30-14:00：午餐The Stoaker Room Wanaka","14:30-17:00：E-Bike环湖 ","17:30之后  ：办理入住+自由活动+晚餐Kika 5:30–9PM"],"highlights":["02:20-03:00：起床收拾","03:00-03:30：哈威亚酒店→罗伊峰","03:00-08:30：罗伊峰上下山","08:30-09:00：罗伊峰→哈威亚酒店接人出发","09:00-10:00：吃早午饭 孤独的树、Wanaka station park"]},{"date":"2026.02.20","route":"瓦纳卡-皇后镇","flightHotel":"爱彼迎民宿","overview":"8.00出发-途径克伦威尔（43min 54km）-  卡瓦劳大桥蹦极 10点前到 10：30场次（30min 38km）-途径箭镇（15min 11km）-Skyline（23min 20km）→住宿","detailLines":["07:30-08:00：早餐+退房","08:00-09:00：瓦纳卡→克伦威尔","09:00-09:30：克伦威尔30min（水果+加油）","09:30-10:00：克伦威尔→卡瓦劳大桥停留30min","10:30-11:00：卡瓦劳大桥→箭镇","11:00-12:00：箭镇1H","12:00-13:00：箭镇→皇后镇兰州拉面","13:00-14:00：午餐","14:00-14:30：餐厅→Skyline","14:30-17:30：Skyline 3H","17:30之后  ：入住+自由活动+Flame Bar & Grill（12-22PM）"],"highlights":["07:30-08:00：早餐+退房","08:00-09:00：瓦纳卡→克伦威尔","09:00-09:30：克伦威尔30min（水果+加油）","09:30-10:00：克伦威尔→卡瓦劳大桥停留30min","10:30-11:00：卡瓦劳大桥→箭镇"]},{"date":"2026.02.21","route":"皇后镇-格莱诺基-皇后镇","flightHotel":"","overview":"天气好：7点出发→格莱诺基 9点前到达（1h 46km ） \n天气不好： 米尔福德峡湾(报团)","detailLines":["07:00-08:30：皇后镇→格莱诺基三部曲（9点前到达）","15:00之后  ：返程+自由活动+可前往Moke Lake景点+晚餐Bella Cucina 5–10PM"],"highlights":["07:00-08:30：皇后镇→格莱诺基三部曲（9点前到达）","15:00之后 ：返程+自由活动+可前往Moke Lake景点+晚餐Bella Cucina 5–10PM"]},{"date":"2026.02.22","route":"皇后镇","flightHotel":"","overview":"7点到达Deer Park 9:30离开大门前往→Tss蒸汽船 11点场次(10:30前到达）→Shotover Jet快艇 16点场次(15:30前到达)  \n \n   ","detailLines":["07:00-09:30：DeerPark（7点到）","10:30-14:30：到达Tss蒸汽船（10.30前到达 11点场次）","15:30-17:30：Shotover Jet快艇1.5H（15.30到 16点场次）","17:30之后  ：The Cow 晚餐12–10PM+自由活动"],"highlights":["07:00-09:30：DeerPark（7点到）","10:30-14:30：到达Tss蒸汽船（10.30前到达 11点场次）","15:30-17:30：Shotover Jet快艇1.5H（15.30到 16点场次）","17:30之后 ：The Cow 晚餐12–10PM+自由活动"]},{"date":"2026.02.23","route":"皇后镇-沈阳","flightHotel":"机场还车","overview":"","detailLines":[")"],"highlights":[")"]}];
+
+    // ===== 你的 Excel「清单」Sheet =====
+    const CHECKLISTS = {"背包":["护照","身份证","签证打印","机票、住宿打印","行程单打印","租车单打印","驾照原+翻译","淘宝SIM卡、卡针","充电宝","眼罩、耳塞、牙线","VISA卡","谷歌离线地图","转换插头","数据线、充电头","相机+电池+充电器","雨衣","头灯","防晒霜","墨镜","薄手套","登山杖","水杯","零钱包","行李秤"],"衣物":["冲锋衣","抓绒","薄羽绒","薄长裤","速干T","保暖内衣","袜子","内裤","帽子","泳衣","拖鞋","运动鞋/登山鞋"],"日用":["洗漱包","牙刷牙膏","毛巾","纸巾","湿巾","一次性马桶垫","梳子","护肤品","化妆品","防晒补涂","卸妆","隐形眼镜","眼药水","创可贴","止痛药","晕车药","肠胃药"],"临近日期确定":["保险/电话卡/租车/活动预约再确认一次"],"基督城机场电话卡":["One NZ","Spark"],"Chemist Warehouse\nPharmacy 4 Less":["Smecta","Gastro-Stop/Smecta","Life-space","Quick-Eze/Mylanta","Panadol","Hydralyte","Vicks inhaler","Band-Aid","Sunscreen"],"停车":["Wilson parking","Queenstown Gardens Car Park\nPark Street, Queenstown","Brisbane St、Hobert St","Man Street Carpark\n12 Man Street, Queenstown","Queenstown State Park\nFernhill Rd,Queenstown,","Athol Street Car Park\nAthol Street, Queenstown","Queenstown Central Car Park","Lakeview Car Park"],"备注":["镇中心附近唯一不限时免费停车场，步行约20分钟，距离较远但完全免费。","提供4小时免费停车，靠湖边与花园，步行几分钟即可到镇中心，但非常难抢。","路边免费车位\n镇中心外围的街道，只要不是黄线区域、没有禁止停车的标志，就可以免费停车。离镇中心近，但不好找。","镇中心三层室内停车楼，24小时开放，约$7/小时，离市中心最近、车位最多","离市区步行约10分钟，可以免费停车。","靠近镇中心的大型停车场，有充足车位，停车费相对合理。","离码头和餐厅区很近，适合晚上停车。","适合白天购物或超市补给停车。"],"皇后镇购物商店":["Patagonia 冰淇淋","Lululemon","Outside Sports 户外","DFS LV","Lindt 巧克力","Cookie Time","Crave","Fergburger"]};
+
+    // ===== Utils =====
+    const $ = (id)=>document.getElementById(id);
+    const enc = (s)=>encodeURIComponent((s||"").trim());
+    function parseDateStr(s){
+      // "2026.02.15"
+      const m = String(s).match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+      if(!m) return null;
+      return new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00`);
+    }
+    function dayLabel(d){
+      // 周几
+      const w = ["日","一","二","三","四","五","六"][d.getDay()];
+      return `周${w}`;
+    }
+    function topHighlights(lines, n=4){
+      if(!lines || !lines.length) return [];
+      return lines.slice(0,n).map(x=>String(x).trim()).filter(Boolean);
+    }
+    function mapsDir(origin, dest){
+      return `https://www.google.com/maps/dir/?api=1&origin=${enc(origin)}&destination=${enc(dest)}&travelmode=driving`;
+    }
+    function mapsSearch(q){
+      return `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
+    }
+
+    // ===== Today logic =====
+    const tripStart = new Date("2026-02-15T10:55:00");
+    const tripEnd = parseDateStr("2026.02.23");
+
+    function updateCountdown(){
+      const now = new Date();
+      const diff = tripStart.getTime() - now.getTime();
+      if(diff <= 0){
+        $("countText").textContent = "旅程进行中 / 已出发";
+        return;
+      }
+      const total = Math.floor(diff/1000);
+      const days = Math.floor(total/(3600*24));
+      const hrs = Math.floor((total%(3600*24))/3600);
+      $("countText").textContent = `距离出发：${days} 天 ${hrs} 小时`;
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    // choose today index by date (local)
+    function getTodayIndex(){
+      const today = new Date();
+      // match by yyyy.mm.dd
+      const y = today.getFullYear();
+      const m = String(today.getMonth()+1).padStart(2,"0");
+      const d = String(today.getDate()).padStart(2,"0");
+      const key = `${y}.${m}.${d}`;
+      const idx = DAYS.findIndex(x=>x.date===key);
+      return idx >= 0 ? idx : 0; // default show day1
+    }
+
+    let currentModalIndex = getTodayIndex();
+
+    function renderToday(idx){
+      const day = DAYS[idx];
+      currentModalIndex = idx;
+
+      $("todayTitle").textContent = day.route || "—";
+      const d = parseDateStr(day.date);
+      $("todayDate").textContent = d ? `${day.date}（${dayLabel(d)}）` : day.date;
+
+      const hotel = day.flightHotel ? day.flightHotel.split("\n")[0] : "";
+      $("todaySub").textContent = hotel ? `机酒：${hotel}` : (day.overview ? day.overview : "—");
+
+      const list = $("todayList");
+      list.innerHTML = "";
+      const highlights = topHighlights(day.detailLines, 5);
+      if(!highlights.length){
+        const it = document.createElement("div");
+        it.className="item";
+        it.innerHTML = `<div class="t">Info</div><div class="c">当天暂无详细时间表（或为航班/返程日）。可在弹窗查看机酒信息。</div>`;
+        list.appendChild(it);
+      }else{
+        highlights.forEach(line=>{
+          const m = line.match(/^(\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)[:：]\s*(.*)$/);
+          const t = m ? m[1] : "—";
+          const c = m ? m[2] : line;
+          const it = document.createElement("div");
+          it.className="item";
+          it.innerHTML = `<div class="t">${t}</div><div class="c">${c}</div>`;
+          list.appendChild(it);
+        });
+      }
+    }
+
+    // ===== Timeline =====
+    function renderTimeline(filter=""){
+      const tl = $("timeline");
+      tl.innerHTML = "";
+      const q = (filter||"").trim().toLowerCase();
+
+      DAYS.forEach((day, idx)=>{
+        const blob = [
+          day.date, day.route, day.flightHotel, day.overview,
+          ...(day.detailLines||[])
+        ].join(" ").toLowerCase();
+
+        if(q && !blob.includes(q)) return;
+
+        const card = document.createElement("div");
+        card.className="day";
+        card.id = `day_${idx}`;
+
+        const meta = day.flightHotel ? day.flightHotel.split("\n")[0] : "—";
+        const summary = day.overview ? day.overview : "点击查看当天详细路线与时间表";
+        const chips = topHighlights(day.detailLines, 3).map(x=>`<span class="chip">${x}</span>`).join("");
+
+        card.innerHTML = `
+          <div class="node"></div>
+          <div class="dayHead">
+            <div style="flex:1">
+              <div class="date">${day.date}</div>
+              <div class="route">${day.route || "—"}</div>
+              <div class="meta">${meta}</div>
+              <div class="summary">${summary}</div>
+              ${chips ? `<div class="miniHighlights">${chips}</div>` : ``}
+            </div>
+            <div class="openBtn">
+              <div class="btn primary" data-open="${idx}">查看详细路线</div>
+            </div>
+          </div>
+          <div class="dayBody">
+            <div class="line"></div>
+            <div class="quickRow">
+              <div class="btn" data-toggle="${idx}">展开摘要</div>
+              <div class="btn warn" data-open="${idx}">弹窗查看全部</div>
+            </div>
+            <div class="small" id="mini_${idx}" style="margin-top:10px;display:none">
+              ${topHighlights(day.detailLines, 8).join("<br/>") || "（无详细时间表）"}
+            </div>
+          </div>
+        `;
+        tl.appendChild(card);
+
+        // click anywhere to open mini
+        card.querySelector(".dayHead").addEventListener("click",(e)=>{
+          if(e.target && e.target.closest(".btn")) return;
+          card.classList.toggle("open");
+        });
+      });
+
+      // bind open modal buttons
+      tl.querySelectorAll("[data-open]").forEach(btn=>{
+        btn.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          openModal(parseInt(btn.getAttribute("data-open"),10));
+        });
+      });
+      tl.querySelectorAll("[data-toggle]").forEach(btn=>{
+        btn.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          const idx=parseInt(btn.getAttribute("data-toggle"),10);
+          const el=$("mini_"+idx);
+          el.style.display = (el.style.display==="none") ? "block" : "none";
+        });
+      });
+    }
+
+    // ===== Notes / Checklist with memory =====
+    function renderNotes(){
+      const box = $("notes");
+      box.innerHTML = "";
+      const keys = Object.keys(CHECKLISTS);
+
+      keys.forEach((k, ki)=>{
+        const acc = document.createElement("div");
+        acc.className="acc";
+        acc.innerHTML = `
+          <div class="accHead">
+            <b>${k}</b>
+            <div class="chev"></div>
+          </div>
+          <div class="accBody" id="acc_${ki}"></div>
+        `;
+        box.appendChild(acc);
+
+        const body = acc.querySelector(".accBody");
+        (CHECKLISTS[k]||[]).forEach((item, ii)=>{
+          const id = `ck_${k}_${ii}`.replace(/\s+/g,"_");
+          const saved = localStorage.getItem(id)==="1";
+          const row = document.createElement("label");
+          row.className="ck";
+          row.innerHTML = `
+            <input type="checkbox" ${saved ? "checked":""} />
+            <span>${item}</span>
+          `;
+          const input = row.querySelector("input");
+          input.addEventListener("change", ()=>{
+            localStorage.setItem(id, input.checked ? "1":"0");
+          });
+          body.appendChild(row);
+        });
+
+        acc.querySelector(".accHead").addEventListener("click", ()=>{
+          acc.classList.toggle("open");
+        });
+      });
+    }
+
+    // ===== Modal =====
+    const modalBack = $("modalBack");
+    const closeModal = $("closeModal");
+    closeModal.addEventListener("click", ()=> modalBack.classList.remove("show"));
+    modalBack.addEventListener("click",(e)=>{ if(e.target===modalBack) modalBack.classList.remove("show"); });
+
+    document.addEventListener("keydown",(e)=>{
+      if(e.key==="Escape") modalBack.classList.remove("show");
+    });
+
+    function openModal(idx){
+      const day = DAYS[idx];
+      currentModalIndex = idx;
+
+      $("mDate").textContent = day.date;
+      $("mTitle").textContent = day.route || "—";
+      $("mMeta").textContent = (day.flightHotel || "—").split("\n")[0];
+
+      $("mOverview").textContent = day.overview || "（无路线概览）";
+      $("mDetail").textContent = (day.detailLines && day.detailLines.length) ? day.detailLines.join("\n") : "（无详细时间表）";
+      $("mTicket").textContent = day.flightHotel || "（无机酒信息）";
+
+      // Maps buttons (origin/destination from route string like "基督城-特卡波湖")
+      const mapBtns = $("mapBtns");
+      mapBtns.innerHTML = "";
+
+      const route = (day.route||"").replace(/[—–]/g,"-");
+      const parts = route.split("-").map(x=>x.trim()).filter(Boolean);
+
+      // 1) direct driving directions if we have origin & destination
+      if(parts.length >= 2){
+        const a = document.createElement("a");
+        a.className="btn primary linkBtn";
+        a.href = mapsDir(parts[0], parts[parts.length-1]);
+        a.target="_blank";
+        a.rel="noopener";
+        a.innerHTML = `🗺️ 打开导航：${parts[0]} → ${parts[parts.length-1]}`;
+        mapBtns.appendChild(a);
+      }
+
+      // 2) search by hotel/flight first line
+      const first = (day.flightHotel||"").split("\n")[0].trim();
+      if(first){
+        const a2 = document.createElement("a");
+        a2.className="btn linkBtn";
+        a2.href = mapsSearch(first);
+        a2.target="_blank";
+        a2.rel="noopener";
+        a2.innerHTML = `📍 搜索地点：${first}`;
+        mapBtns.appendChild(a2);
+      }
+
+      // 3) if overview has arrows, create a quick search
+      if(day.overview){
+        const a3 = document.createElement("a");
+        a3.className="btn warn linkBtn";
+        a3.href = mapsSearch(day.overview.replace(/→/g," "));
+        a3.target="_blank";
+        a3.rel="noopener";
+        a3.innerHTML = `✨ 按路线关键词搜索（概览）`;
+        mapBtns.appendChild(a3);
+      }
+
+      // reset tabs
+      setTab("overview");
+      modalBack.classList.add("show");
+    }
+
+    function setTab(name){
+      document.querySelectorAll(".tab").forEach(t=>{
+        t.classList.toggle("active", t.dataset.tab===name);
+      });
+      $("tab_overview").style.display = (name==="overview") ? "block":"none";
+      $("tab_timetable").style.display = (name==="timetable") ? "block":"none";
+      $("tab_ticket").style.display = (name==="ticket") ? "block":"none";
+    }
+    document.querySelectorAll(".tab").forEach(t=>{
+      t.addEventListener("click", ()=> setTab(t.dataset.tab));
+    });
+
+    // ===== Bind =====
+    $("jumpToday").addEventListener("click", ()=>{
+      const idx = currentModalIndex;
+      const el = document.getElementById(`day_${idx}`);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    $("openTodayModal").addEventListener("click", ()=> openModal(currentModalIndex));
+
+    $("search").addEventListener("input",(e)=> renderTimeline(e.target.value));
+
+    // init
+    renderNotes();
+    renderTimeline("");
+    renderToday(getTodayIndex());
+  </script>
+</body>
+</html>
